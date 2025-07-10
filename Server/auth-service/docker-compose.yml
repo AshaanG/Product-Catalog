@@ -1,0 +1,22 @@
+services:
+  db:
+    container_name: postgres-auth-service
+    image: postgres:16
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: auth_service_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "1234:5432"
+    networks:
+      - db
+    restart: unless-stopped
+
+networks:
+  db:
+    driver: bridge
+
+volumes:
+  pgdata:
