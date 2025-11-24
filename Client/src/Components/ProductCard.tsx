@@ -16,6 +16,7 @@ interface ProductCardProps {
   category: string;
   price: number;
   description: string;
+  image?: string;
   onEdit: (product: Product) => void;
   onDelete: (productId: number) => void;
 }
@@ -39,6 +40,7 @@ const ProductCard = ({
   category,
   price,
   description,
+  image,
   onEdit,
   onDelete,
 }: ProductCardProps) => {
@@ -79,8 +81,8 @@ const ProductCard = ({
           />
         </div>
       </div>
-      <div className="w-full h-40 bg-gray-300 rounded-lg mb-2">
-        <Image className="size-20 text-white mx-auto my-10" />
+      <div className="w-full h-40 rounded-lg mb-2 border flex justify-center items-center overflow-hidden bg-white">
+        <img src={image} className="size-30 text-white" />
       </div>
 
       <div>

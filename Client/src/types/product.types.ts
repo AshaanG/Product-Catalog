@@ -4,6 +4,7 @@ export interface Product {
   description: string;
   price: number;
   categoryId: number;
+  imageurl?:string;
 }
 
 export interface UpdateProductRequest {

@@ -39,4 +39,7 @@ public class ProductEntity {
 
     @NotNull
     private Long categoryId;
+
+    @NotNull
+    private String imageurl;
 }

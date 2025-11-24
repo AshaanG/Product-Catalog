@@ -10,6 +10,7 @@ import DeleteConfirmationDialog from "../Components/DeleteConfirmationDialog";
 import SearchComponent from "../Components/SearchComponent";
 import CategoryFilterComponent from "../Components/CategoryFilterComponent";
 import CustomLoader from "../Components/customLoader/CustomLoader";
+import image from "../../public/images/refrigerator.jpg"
 
 const HomePage = () => {
   const [showForm, setShowForm] = useState(false);
@@ -91,18 +92,22 @@ const HomePage = () => {
       {/* Cards here */}
       {products.length > 0 && !isLoading ? (
         <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-4 overflow-visible relative z-10">
-          {products.map((product, index) => (
-            <ProductCard
+          {products.map((product, index) => {
+            console.log(product);
+            return (<ProductCard
               productId={product.id}
               category={getCategoryName(product.categoryId)}
               description={product.description}
               price={product.price}
+              image={product.imageurl}
               productName={product.name}
               key={index}
               onEdit={handleEditProductClick}
               onDelete={handleDeleteProductClick}
-            />
-          ))}
+            />)
+          }
+
+          )}
         </div>
       ) : isLoading ? (
         <div className="h-full flex-1/2 flex items-center gap-2 text-gray-700">
